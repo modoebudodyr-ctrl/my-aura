@@ -9,13 +9,13 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
-      - name: Unzip and Enter
+      - name: Unzip and Build
         run: |
           unzip project.zip
-          cd clientpodft
           chmod +x gradlew
           ./gradlew build
       - uses: actions/upload-artifact@v4
         with:
           name: my-mod-jar
-          path: clientpodft/build/libs/*.jar
+          path: build/libs/*.jar
+
