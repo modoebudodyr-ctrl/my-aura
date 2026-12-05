@@ -12,10 +12,11 @@ jobs:
       - name: Unzip and Build
         run: |
           unzip project.zip
+          echo "pluginManagement { repositories { maven { url 'https://maven.fabricmc.net/' } } }" >> settings.gradle
           chmod +x gradlew
           ./gradlew build
       - uses: actions/upload-artifact@v4
         with:
           name: my-mod-jar
-          path: build/libs/*.jar
+          path: build/libs/*.jarr
 
